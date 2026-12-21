@@ -1,0 +1,374 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Партнёрство по Авито · Вова & Ваня</title>
+<meta name="description" content="Готовая бизнес-модель дропшиппинга через Авито: товар, логистика и гарантия — на нас.">
+<meta name="theme-color" content="#F3EEE6">
+<style>
+@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond-500.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond-500i.ttf);font-weight:500;font-style:italic;font-display:swap}
+@font-face{font-family:Cormorant;src:url(fonts/CormorantGaramond-600.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/Montserrat-400.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/Montserrat-500.ttf);font-weight:500;font-display:swap}
+@font-face{font-family:Mont;src:url(fonts/Montserrat-600.ttf);font-weight:600;font-display:swap}
+:root{--paper:#F3EEE6;--paper2:#EBE4D9;--card:#FBF8F3;--ink:#1A1716;--mute:#857669;--faint:#B9ADA1;--camel:#B98D67;--camel2:#D9B48F;--choc:#4A2C22;--plum:#4A2233;--line:rgba(26,23,22,.09);--ok:#6E7B55}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Mont,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;opacity:.18;background-image:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .25 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,5vw,48px)}
+.kick{font-size:11.5px;font-weight:600;letter-spacing:.32em;text-transform:uppercase;color:var(--camel)}
+h1,h2,h3{font-family:Cormorant;font-weight:500;letter-spacing:-.005em}
+h2{font-size:clamp(40px,6vw,76px);line-height:.95;margin:14px 0 22px}
+h2 em,h1 em{font-style:italic;color:var(--camel)}
+.lead{font-size:clamp(16px,1.6vw,19px);line-height:1.6;color:var(--mute);max-width:640px}
+section{position:relative}
+.reveal{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.1,1),transform 1s cubic-bezier(.2,.7,.1,1)}
+.reveal.in{opacity:1;transform:none}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--choc);color:var(--paper);border:none;border-radius:99px;padding:16px 26px;font:500 14px Mont;text-decoration:none;cursor:pointer;transition:transform .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#3a2219}
+.btn.light{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.light:hover{border-color:var(--camel);background:transparent}
+
+/* шапка */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;padding:16px 0;transition:background .4s,backdrop-filter .4s}
+.top.solid{background:rgba(243,238,230,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center}
+.logo{font-family:Cormorant;font-size:24px;letter-spacing:.06em;text-decoration:none;color:var(--ink)}
+.logo em{font-style:italic;color:var(--camel)}
+.top .btn{padding:10px 18px;font-size:12.5px}
+
+/* первый экран */
+.hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 60px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:70vmax;height:70vmax;right:-25vmax;top:-30vmax;border-radius:50%;background:radial-gradient(circle,rgba(217,180,143,.55),transparent 65%);filter:blur(10px)}
+.hero h1{font-size:clamp(52px,9vw,128px);line-height:.88;margin:18px 0 26px;position:relative}
+.hero .sum{font-family:Cormorant;font-size:clamp(28px,3.4vw,44px);line-height:1.15;max-width:760px;position:relative}
+.hero .sum b{font-weight:600;color:var(--choc);border-bottom:2px solid var(--camel2)}
+.hero .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px;position:relative}
+.scrollhint{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);display:grid;justify-items:center;gap:10px;font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute)}
+.scrollhint i{width:1px;height:44px;background:linear-gradient(var(--camel),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+/* история по прокрутке */
+.story{height:520vh}
+.stage{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:40px;overflow:hidden}
+.stage .wrap{display:contents}
+.caps{position:relative;height:280px;padding-left:clamp(18px,5vw,48px)}
+.cap{position:absolute;inset:0 0 auto 0;padding-left:inherit;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s}
+.cap.on{opacity:1;transform:none}
+.cap .n{font-family:Cormorant;font-style:italic;font-size:22px;color:var(--camel)}
+.cap h3{font-size:clamp(36px,4.6vw,62px);line-height:.95;margin:8px 0 16px}
+.cap p{font-size:16px;line-height:1.6;color:var(--mute);max-width:430px}
+.dots{display:flex;gap:6px;margin-top:22px;padding-left:clamp(18px,5vw,48px)}
+.dots i{width:26px;height:3px;border-radius:3px;background:var(--line);transition:background .3s}
+.dots i.on{background:var(--camel)}
+.scene{position:relative;height:min(78svh,640px);perspective:1200px}
+.glow{position:absolute;left:50%;top:55%;width:520px;height:520px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(217,180,143,calc(.25 + var(--g,0)*.5)),transparent 62%)}
+.floor{position:absolute;left:50%;bottom:12%;width:360px;height:40px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(rgba(74,44,34,.22),transparent 70%)}
+/* коробка и телефон: телефон в «подъёмнике», обрезанном по верхнему краю коробки — выходит из неё, а не проходит насквозь */
+.scene{--bh:150px;--bw:230px;--ph:304px;--pw:150px;--shx:110px;overflow:hidden}
+.box{position:absolute;left:50%;bottom:15%;width:var(--bw);height:var(--bh);transform:translateX(-50%) translateY(calc((1 - var(--b,0))*60px)) scale(calc(.85 + var(--b,0)*.15));opacity:calc(var(--b,0)*(1 - var(--gone,0)));z-index:1}
+.box .body{position:absolute;inset:0;border-radius:10px;background:linear-gradient(160deg,#FFFDF9,#EDE6DB);box-shadow:0 30px 50px -25px rgba(74,44,34,.5),inset 0 0 0 1px rgba(26,23,22,.06);overflow:hidden}
+.box .body::before{content:"";position:absolute;left:0;right:0;top:0;height:26px;background:linear-gradient(rgba(74,44,34,.28),transparent);opacity:var(--o,0)}
+.box .body::after{content:"17";position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);font-family:Cormorant;font-size:56px;color:rgba(74,44,34,.10)}
+.box .lid{position:absolute;left:-6px;right:-6px;top:-22px;height:30px;border-radius:9px;background:linear-gradient(170deg,#FFFFFF,#F1EBE2);box-shadow:0 8px 16px -10px rgba(74,44,34,.5),inset 0 0 0 1px rgba(26,23,22,.06);transform:translateY(calc(var(--o,0)*-150px)) translateX(calc(var(--o,0)*130px)) rotate(calc(var(--o,0)*18deg));opacity:calc(1 - var(--o,0))}
+.riser{position:absolute;left:0;right:0;top:0;bottom:calc(15% + var(--bh) - 4px);overflow:hidden;z-index:2;pointer-events:none}
+.phone{position:absolute;left:50%;bottom:calc(var(--ph) * -.3);width:var(--pw);height:var(--ph);margin-left:calc(var(--pw) / -2);border-radius:36px;background:linear-gradient(140deg,#5a514c,#2b2523 45%,#6a605a);padding:7px;box-shadow:0 40px 60px -30px rgba(26,23,22,.7);
+  transform:translateY(calc((1 - var(--u,0)) * var(--ph) * .78 + var(--sh,0) * (var(--ph) * -.3 - 16px) + var(--fly,0) * -60px)) translateX(calc(var(--sh,0) * var(--shx) * -1 + var(--fly,0) * 220px)) rotate(calc(var(--sh,0)*-4deg + var(--fly,0)*14deg)) scale(calc(1 - var(--fly,0)*.5));
+  opacity:calc(1 - var(--fly,0))}
+.phone .scr{width:100%;height:100%;border-radius:30px;background:linear-gradient(165deg,#F6EDE2,#E3C3A2 55%,#B98D67);position:relative;overflow:hidden}
+.phone .scr::before{content:"";position:absolute;left:50%;top:9px;width:50px;height:15px;border-radius:9px;background:#141110;transform:translateX(-50%)}
+.phone .scr::after{content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.45) 45%,transparent 60%);transform:translateX(calc(-100% + var(--u,0)*200%))}
+.phone .time{position:absolute;top:56px;width:100%;text-align:center;font-family:Cormorant;font-size:52px;color:rgba(74,44,34,.75)}
+/* объявление */
+.ad{position:absolute;right:4%;top:14%;width:250px;background:var(--card);border-radius:20px;padding:16px;box-shadow:0 30px 60px -30px rgba(74,44,34,.55),0 0 0 1px var(--line);opacity:var(--a,0);transform:translateY(calc((1 - var(--a,0))*40px)) rotate(calc((1 - var(--a,0))*4deg));z-index:4}
+.ad .ph{height:120px;border-radius:12px;background:linear-gradient(160deg,#F6EDE2,#D9B48F);position:relative;overflow:hidden}
+.ad .ph::after{content:"";position:absolute;left:50%;top:14px;width:52px;height:96px;margin-left:-26px;border-radius:12px;background:linear-gradient(140deg,#5a514c,#2b2523);box-shadow:inset 0 0 0 3px #2b2523,inset 0 0 0 5px #E3C3A2}
+.ad .t{font-size:13.5px;margin-top:12px;font-weight:500}
+.ad .p{font-family:Cormorant;font-size:30px;font-weight:600;margin-top:2px}
+.ad .m{font-size:11px;color:var(--mute);margin-top:4px}
+.ad .st{display:flex;gap:6px;margin-top:10px}
+.ad .st span{font-size:10.5px;padding:5px 9px;border-radius:99px;background:var(--paper2);color:var(--mute)}
+.chat{position:absolute;right:8%;top:calc(14% + 270px);max-width:230px;background:var(--choc);color:var(--paper);font-size:13px;line-height:1.4;padding:11px 14px;border-radius:16px 16px 4px 16px;opacity:var(--c,0);transform:translateY(calc((1 - var(--c,0))*16px));z-index:4}
+.sold{position:absolute;right:calc(4% + 20px);top:calc(14% + 60px);font-family:Cormorant;font-weight:600;font-size:40px;letter-spacing:.12em;color:var(--plum);border:3px solid var(--plum);border-radius:10px;padding:2px 16px;transform:rotate(-14deg) scale(calc(2.2 - var(--s,0)*1.2));opacity:var(--s,0);z-index:5;mix-blend-mode:multiply}
+/* деньги */
+.money{position:absolute;left:0;right:0;top:20%;text-align:center;opacity:var(--mo,0);transform:translateY(calc((1 - var(--mo,0))*30px));z-index:6}
+.money .v{font-family:Cormorant;font-size:clamp(84px,10vw,140px);line-height:.9;color:var(--choc)}
+.money .v small{font-size:.4em;color:var(--camel)}
+.money .l{font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--mute);margin-top:10px}
+.coin{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#F3DDBF,#C99B6D 55%,#9C7049);box-shadow:0 10px 18px -8px rgba(74,44,34,.6),inset 0 0 0 3px rgba(255,255,255,.35);display:grid;place-items:center;font-family:Cormorant;font-weight:600;color:#6b4a30;font-size:22px;opacity:var(--mo,0);z-index:5}
+
+/* блоки */
+.block{padding:clamp(80px,12vw,150px) 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:40px}
+.panel{background:var(--card);border-radius:26px;padding:clamp(24px,3vw,40px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 20px 50px -34px rgba(74,44,34,.4);border:1px solid var(--line)}
+.panel h3{font-size:34px;margin-bottom:18px}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:24px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px;line-height:1.5}
+.list li:last-child{border:none}
+.list li::before{content:"";width:18px;height:18px;margin-top:2px;border-radius:50%;border:1.5px solid var(--camel);background:radial-gradient(circle,var(--camel) 35%,transparent 40%)}
+.list.no li::before{background:none;border-color:var(--faint);content:"";position:relative}
+.list.no li{color:var(--mute)}
+.need{display:grid;gap:14px}
+.need div{display:flex;align-items:baseline;gap:16px;border-bottom:1px solid var(--line);padding-bottom:14px}
+.need div:last-child{border:none}
+.need b{font-family:Cormorant;font-size:42px;font-weight:500;color:var(--camel);min-width:90px}
+.need span{font-size:16px}
+.dark{background:var(--choc);color:var(--paper)}
+.dark .kick{color:var(--camel2)}
+.dark .lead{color:rgba(243,238,230,.7)}
+.dark h2 em{color:var(--camel2)}
+.upd{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:40px 0}
+.upd .panel{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1);box-shadow:none}
+.upd .num{font-family:Cormorant;font-style:italic;font-size:64px;color:var(--camel2);line-height:1}
+.upd h3{color:var(--paper);margin:6px 0 10px;font-size:30px}
+.upd p{color:rgba(243,238,230,.7);line-height:1.6}
+.dark .list li{border-color:rgba(255,255,255,.1)}
+.dark .list li::before{border-color:var(--camel2);background:radial-gradient(circle,var(--camel2) 35%,transparent 40%)}
+.note{margin-top:26px;font-size:14px;line-height:1.6;color:rgba(243,238,230,.6);border-left:2px solid var(--camel2);padding-left:16px}
+/* путь */
+.path{position:relative;margin-top:50px}
+.path::before{content:"";position:absolute;left:31px;top:10px;bottom:10px;width:1px;background:linear-gradient(var(--camel),var(--line))}
+.step{display:grid;grid-template-columns:64px 1fr;gap:26px;padding-bottom:42px;position:relative}
+.step .k{width:64px;height:64px;border-radius:50%;background:var(--card);border:1px solid var(--line);display:grid;place-items:center;font-family:Cormorant;font-size:30px;color:var(--camel);position:relative;z-index:1}
+.step .w{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--camel)}
+.step h3{font-size:clamp(26px,3vw,36px);margin:6px 0 10px}
+.step ul{list-style:none;color:var(--mute);line-height:1.7;font-size:15px}
+.step ul li::before{content:"— "}
+.step .res{margin-top:14px;display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px;line-height:1.5}
+.step .res b{color:var(--choc)}
+/* тарифы */
+.tabs{display:none}
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:44px;align-items:start}
+.plan{background:var(--card);border-radius:28px;padding:30px 26px;border:1px solid var(--line);box-shadow:0 30px 60px -44px rgba(74,44,34,.5);position:relative;transition:transform .3s}
+.plan:hover{transform:translateY(-4px)}
+.plan.hit{background:var(--choc);color:var(--paper);border-color:transparent}
+.plan .tag{position:absolute;top:22px;right:22px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;padding:6px 11px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
+.plan.hit .tag{border-color:var(--camel2);color:var(--camel2)}
+.plan h3{font-size:48px;line-height:1}
+.plan .d{font-size:14px;line-height:1.55;color:var(--mute);margin:12px 0 22px;min-height:66px}
+.plan.hit .d{color:rgba(243,238,230,.7)}
+.price .lbl{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--camel)}
+.plan.hit .price .lbl{color:var(--camel2)}
+.price .v{font-family:Cormorant;font-size:64px;line-height:1;margin:4px 0}
+.price .v small{font-size:.45em}
+.price .old{font-size:13px;color:var(--mute)}
+.price .old s{text-decoration-color:var(--camel)}
+.plan.hit .price .old{color:rgba(243,238,230,.6)}
+.bron{margin:20px 0;padding:14px 16px;border-radius:16px;background:var(--paper);font-size:13px;line-height:1.5;color:var(--mute)}
+.plan.hit .bron{background:rgba(255,255,255,.06);color:rgba(243,238,230,.75)}
+.bron b{color:var(--ink);font-weight:600}
+.plan.hit .bron b{color:var(--paper)}
+.plan .btn{width:100%;justify-content:center}
+.plan.hit .btn{background:var(--camel2);color:var(--choc)}
+details{margin-top:16px;border-top:1px solid var(--line)}
+.plan.hit details{border-color:rgba(255,255,255,.12)}
+summary{list-style:none;cursor:pointer;padding:16px 0 6px;font-size:13px;font-weight:500;display:flex;justify-content:space-between}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:Cormorant;font-size:24px;line-height:.6;transition:transform .3s}
+details[open] summary::after{transform:rotate(45deg)}
+.inc h4{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--camel);margin:16px 0 8px;font-weight:600}
+.plan.hit .inc h4{color:var(--camel2)}
+.inc li{font-size:13.5px;line-height:1.5;padding:5px 0 5px 16px;position:relative;list-style:none}
+.inc li::before{content:"";position:absolute;left:0;top:12px;width:6px;height:6px;border-radius:50%;background:var(--camel)}
+.inc .hl{font-family:Cormorant;font-size:22px;line-height:1.15;margin:6px 0}
+footer{padding:70px 0 120px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:end}
+footer .logo{font-size:40px}
+footer p{color:var(--mute);font-size:14px;line-height:1.7}
+footer a{color:var(--ink)}
+.fab{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:45;display:none;justify-content:center;opacity:0;transform:translateY(20px);transition:all .4s}
+.fab.on{opacity:1;transform:none}
+
+@media (max-width:900px){
+  .stage{grid-template-columns:1fr;grid-template-rows:1fr auto;gap:0;align-content:center}
+  .scene{order:1;height:58svh}
+  .caps{order:2;height:200px;padding:0 22px}
+  .cap{padding:0 22px}
+  .cap h3{font-size:34px;margin:4px 0 8px}
+  .cap p{font-size:14.5px}
+  .dots{order:3;padding:0 22px;margin-top:6px}
+  .ad{right:2%;top:4%;width:176px;padding:12px}
+  .ad .ph{height:84px}.ad .ph::after{height:66px;width:36px;margin-left:-18px;top:9px}
+  .ad .p{font-size:24px}
+  .chat{right:4%;top:calc(4% + 222px);max-width:190px;font-size:12px}
+  .sold{right:8%;top:14%;font-size:30px}
+  .scene{--bh:124px;--bw:190px;--ph:252px;--pw:124px;--shx:96px}
+  .phone{border-radius:30px}.phone .scr{border-radius:25px}.phone .time{font-size:42px;top:46px}
+  .two,.upd{grid-template-columns:1fr}
+  .tabs{display:flex;gap:6px;margin-top:34px;background:var(--card);border:1px solid var(--line);border-radius:99px;padding:5px}
+  .tabs button{flex:1;border:none;background:none;border-radius:99px;padding:11px 6px;font:500 13px Mont;color:var(--mute);cursor:pointer}
+  .tabs button.on{background:var(--choc);color:var(--paper)}
+  .plans{grid-template-columns:1fr;margin-top:16px}
+  .plan{display:none}.plan.show{display:block}
+  .plan .d{min-height:0}
+  .fab{display:flex}
+  .top .btn{display:none}
+}
+@media (min-width:600px) and (max-width:900px){.scene{zoom:1.38;height:calc(60svh/1.38)}.caps{height:230px}.cap h3{font-size:46px}.cap p{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}.scrollhint i{animation:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top"><div class="wrap">
+  <a class="logo" href="#">Вова <em>&</em> Ваня</a>
+  <a class="btn" href="#plans">Выбрать тариф</a>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="kick reveal">Партнёрство по Авито</div>
+  <h1 class="reveal">Продавай на Авито.<br><em>Без своего товара.</em></h1>
+  <p class="sum reveal">Начни удалённо зарабатывать от <b>150 000 рублей</b> на готовой бизнес-модели по продаже техники Apple через Авито — с доставкой и самовывозом из наших точек в разных городах.</p>
+  <div class="row reveal"><a class="btn" href="#plans">Смотреть тарифы</a><a class="btn light" href="#story">Как это работает ↓</a></div>
+</div>
+<div class="scrollhint"><span>листай</span><i></i></div>
+</section>
+
+<!-- история по прокрутке -->
+<section class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="capwrap" style="display:contents">
+      <div class="caps" id="caps">
+        <div class="cap" data-i="0"><div class="n">01</div><h3>Товар уже<br><em>ждёт тебя</em></h3><p>Не нужно искать поставщика и деньги на закупку — весь товар предоставляем мы.</p></div>
+        <div class="cap" data-i="1"><div class="n">02</div><h3>Открываешь —<br><em>а там товар</em></h3><p>Товар, который уже продаётся. Например, новые не активированные iPhone 17 — практически нулевой процент возвратов.</p></div>
+        <div class="cap" data-i="2"><div class="n">03</div><h3>Выставляешь<br><em>объявление</em></h3><p>По готовым материалам и нашей рекламной стратегии — база объявлений, которая приносит 40+ запросов ежедневно.</p></div>
+        <div class="cap" data-i="3"><div class="n">04</div><h3>Клиент<br><em>покупает</em></h3><p>Доставка через Авито или самовывоз из наших магазинов. Логистику и гарантию берём на себя.</p></div>
+        <div class="cap" data-i="4"><div class="n">05</div><h3>Наценка —<br><em>твоя</em></h3><p>Цены, которые позволяют делать наценку от 3 500 ₽ на каждую единицу товара. Выплата с самовывоза — день в день.</p></div>
+      </div>
+    </div>
+    <div class="scene" id="scene">
+      <div class="glow"></div><div class="floor"></div>
+      <div class="box"><div class="lid"></div><div class="body"></div></div>
+      <div class="riser"><div class="phone"><div class="scr"><div class="time">17</div></div></div></div>
+      <div class="ad"><div class="ph"></div><div class="t">iPhone 17, 256 ГБ, новый</div><div class="p">96 500 ₽</div><div class="m">Доставка · Самовывоз · Москва</div><div class="st"><span>не активирован</span><span>гарантия</span></div></div>
+      <div class="chat">Здравствуйте! Беру, оформляю доставку 🙌</div>
+      <div class="sold">ПРОДАНО</div>
+      <div class="money"><div class="v" id="mv">+0 <small>₽</small></div><div class="l">наценка с одного телефона</div></div>
+      <div id="coins"></div>
+    </div>
+    <div class="dots" id="dots"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- тебе не надо / от тебя -->
+<section class="block"><div class="wrap">
+  <div class="kick reveal">Без лишнего</div>
+  <h2 class="reveal">Что берём на себя —<br><em>и что нужно от тебя</em></h2>
+  <div class="two">
+    <div class="panel reveal"><h3>Тебе не надо</h3><ul class="list no">
+      <li>иметь опыт в продажах</li>
+      <li>искать нишу — мы уже даём связки в вечно качающей теме</li>
+      <li>искать поставщика и бюджет на закупку — весь товар предоставляем мы</li>
+      <li>заниматься логистикой и платить аренду за склад — всё это берём на себя</li>
+      <li>заниматься гарантийными обязательствами и отвечать за качество товара</li></ul></div>
+    <div class="panel reveal"><h3>От тебя требуется</h3><div class="need">
+      <div><b>5–6</b><span>часов в день</span></div>
+      <div><b>1</b><span>телефон с интернетом</span></div>
+      <div><b>min</b><span>минимальный бюджет на рекламу</span></div></div></div>
+  </div>
+</div></section>
+
+<!-- обновление -->
+<section class="block dark"><div class="wrap">
+  <div class="kick reveal">Май 2026 · большое обновление схемы</div>
+  <h2 class="reveal">Что изменилось —<br><em>и почему это выгодно</em></h2>
+  <div class="upd">
+    <div class="panel reveal"><div class="num">01</div><h3>Фокус на новые iPhone 17</h3><p>Смещаем объём с восстановленных A+ телефонов на новые, не активированные iPhone 17-й модели.</p></div>
+    <div class="panel reveal"><div class="num">02</div><h3>Точки продаж в разных городах</h3><p>Теперь клиенты могут приехать и посмотреть телефон лично — в городах, где есть наши магазины.</p></div>
+  </div>
+  <ul class="list reveal">
+    <li>Практически нулевой процент возвратов на не активированных телефонах — минимум негатива и потерь денег</li>
+    <li>Люди быстрее соглашаются на покупку, потому что могут приехать посмотреть телефон на точке</li>
+    <li>Большую часть продажи закрывает продавец на точке при личном общении с клиентом</li>
+    <li>Выплата с телефонов через самовывоз — день в день, не надо ждать, пока айфон доедет</li>
+    <li>Гарантийные случаи разбираются на месте — без долгих отправлений в Москву</li>
+    <li>При тех же затратах на рекламу теперь можно делать больше продаж</li></ul>
+  <p class="note reveal">Доставка через Авито никуда не уходит — она стабильно работает и даёт основную выручку. Самовывоз через магазины дополняет схему и упрощает все процессы. * С добавлением новых городов стоимость партнёрства будет увеличиваться.</p>
+</div></section>
+
+<!-- путь -->
+<section class="block"><div class="wrap">
+  <div class="kick reveal">Путь к результату</div>
+  <h2 class="reveal">Как партнёры доходят<br><em>до стабильных продаж</em></h2>
+  <div class="path">
+    <div class="step reveal"><div class="k">1</div><div><div class="w">1–2 неделя</div><h3>Создание и раскрутка аккаунта</h3><ul><li>распродашь аксессуары для увеличения количества отзывов и внутреннего рейтинга на своём аккаунте</li></ul><div class="res"><b>Результат:</b> собственный верифицированный аккаунт Авито с +20 положительных отзывов, готовый к продвижению основного товара</div></div></div>
+    <div class="step reveal"><div class="k">2</div><div><div class="w">2–3 неделя</div><h3>Выкладка объявлений по основному товару</h3><ul><li>оформишь объявления по готовым материалам</li><li>опубликуешь их по всей России с помощью нашей рекламной стратегии</li><li>обойдёшь ограничения площадки для получения бóльших охватов</li></ul><div class="res"><b>Результат:</b> база объявлений, которая приносит 40+ запросов ежедневно</div></div></div>
+    <div class="step reveal"><div class="k">3</div><div><div class="w">3–4 неделя</div><h3>Работа с заявками и продажи</h3><ul><li>получишь уникальную схему продажи через Авито доставку</li><li>получишь схему работы с клиентами через самовывоз</li><li>начнёшь закрывать клиентов за счёт готовых скриптов</li><li>научишься отрабатывать все возражения</li></ul><div class="res"><b>Результат:</b> минимум выйдешь на стабильные 1–2 продажи ежедневно</div></div></div>
+    <div class="step reveal"><div class="k">4</div><div><div class="w">4–8 неделя</div><h3>Больше заявок — больше продаж</h3><ul><li>отточишь каждый этап и начнёшь получать 2–3 оплаты в день с тем же количеством заявок</li><li>создашь второй аккаунт для увеличения трафика</li></ul><div class="res"><b>Результат:</b> поднимешь количество заявок и продаж в 2 раза за счёт простых и понятных действий</div></div></div>
+    <div class="step reveal"><div class="k">5</div><div><div class="w">дальше</div><h3>Масштабирование руками команды</h3><ul><li>наймёшь первых менеджеров, которые будут продавать вместо тебя</li><li>сможешь кратно увеличить доход, добавляя новые аккаунты Авито и менеджеров</li></ul></div></div>
+  </div>
+</div></section>
+
+<!-- тарифы -->
+<section class="block" id="plans" style="background:var(--paper2)"><div class="wrap">
+  <div class="kick reveal">Тарифы</div>
+  <h2 class="reveal">Три формата<br><em>работы</em></h2>
+  <p class="lead reveal">Бронь 5 000 ₽ возвратная и фиксирует самую низкую цену на 3 дня.</p>
+  <div class="tabs" id="tabs"><button data-t="0">База</button><button data-t="1" class="on">Группа</button><button data-t="2">ВИП</button></div>
+  <div class="plans" id="planList"></div>
+</div></section>
+
+<footer><div class="wrap">
+  <div><a class="logo" href="#">Вова <em>&</em> Ваня</a><p>@vovavanya22 · Москва, Братиславская 20 · магазин техники Apple</p></div>
+  <p style="text-align:right">Партнёрство по Авито — не курс, а совместный бизнес.<br><a href="https://vladimirsergushov.getplatinum.ru/oferta/43481" target="_blank" rel="noopener">Договор оферты</a></p>
+</div></footer>
+
+<div class="fab" id="fab"><a class="btn" href="#plans" style="width:100%;justify-content:center">Выбрать тариф</a></div>
+
+<script>
+const PAY='https://vladimirsergushov.getplatinum.ru/payment/WkNuhX8';
+const BASE_KB=['Инструкция по работе с площадкой — создание аккаунта, верификация, правильная выкладка объявлений','Готовая стратегия по раскрутке нулевого аккаунта','Наша собственная рекламная стратегия, которая кратно окупает затраты на рекламу','Готовые скрипты продаж в нашей нише, которые позволяют начать продавать даже без опыта','Механизм взаимодействия с нашими магазинами и работы через самовывоз'];
+const KB_PLUS=['Дорожная карта — поэтапная схема движения к результату','Бонусный урок по масштабированию «Как зарабатывать 150–300 тысяч рублей руками команды»'];
+const BON=['Подарочные комплекты стоимостью 500 ₽ (чехол + стекло + блок зарядки) к каждому заказу — бесплатно','400 фотографий с дизайнерской инфографикой для объявлений'];
+const BON_PLUS=['Бесплатно отправим аксессуаров на 10 000 ₽ — первые 10–15 отзывов и первые деньги','Помощь с настройкой сервиса автозагрузки объявлений','Можно зайти на программу с партнёром/ассистентом на двоих','После программы — общий чат всех партнёров и работа с нами как с поставщиками','Возможность запуска новых направлений вместе с нами'];
+const MARATHON=['2-недельный челлендж: видео-созвоны каждый день с разбором ситуаций','Стратегия действий на каждый день','Дожимаем сложных клиентов нашими руками — вознаграждение тебе в случае продажи'];
+const MISHA='6 созвонов с Pro-партнёром — Мишей, который на второй месяц работы вышел на 10–15 заказов в день и заработал 400 тысяч чистыми. Разберёт ваши объявления и диалоги с клиентами.';
+const PLANS=[
+ {name:'База',tag:'минимальный',d:'Все необходимые знания и материалы для старта. Без созвонов с командой и марафона.',price:'60 000',old:'100 000',
+  inc:[['Программа',['База знаний по каждому этапу с подробными инструкциями (уроки + доп. материалы) — доступ навсегда']],['База знаний',BASE_KB],['Бонусы',BON],['Гарантия',['Цены, которые позволяют делать наценку от 3 500 ₽ на каждую единицу товара']]]},
+ {name:'Группа',tag:'рекомендуем',hit:true,d:'2 месяца основной программы + 2 месяца поддержки от команды проекта, марафон и все бонусы для старта.',price:'180 000',old:'220 000',
+  inc:[['Программа',['База знаний по каждому этапу — доступ навсегда']],['2 месяца основной программы',['Помощь в чате с любыми техническими моментами и ответами на все вопросы от покупателей',MISHA,'3 ZOOM-созвона с Ваней по стратегии и разбору объявлений / продаж (с записью)']],['Плюс 2 месяца поддержки',['Помощь в чате и ответы на любые рабочие вопросы','Еженедельные созвоны с разбором ситуаций, новостей площадки, рекламной стратегии и скриптов']],['База знаний',[...BASE_KB,...KB_PLUS]],['Бонусы',[...BON,...BON_PLUS]],['Супер бонус — онлайн-марафон',MARATHON],['Гарантия',['Цены, которые позволяют делать наценку от 3 500 ₽ на каждую единицу товара']]]},
+ {name:'ВИП',tag:'максимальный',d:'2 месяца полного сопровождения от Вани и Миши + 4 месяца поддержки, экстренный созвон с Ваней и отдел продаж нашими руками.',price:'250 000',old:'300 000',
+  inc:[['Программа',['База знаний по каждому этапу — доступ навсегда','Отдельный чат с Ваней и Мишей с обратной связью от Вани','Доступ к общему чату ГРУППЫ']],['2 месяца основной программы',['Помощь в чате с любыми техническими моментами и ответами на все вопросы от покупателей','3 ZOOM-созвона с Ваней по стратегии и разбору объявлений / продаж',MISHA]],['Плюс 4 месяца поддержки',['Помощь в чате и ответы на любые рабочие вопросы','Еженедельные созвоны с разбором ситуаций','Красная кнопка — созвон с Ваней 1 на 1 для критических ситуаций','Построение отдела продаж нашими руками: когда дойдёшь до 2–3 продаж в день, поможем найти, обучить и поставить первых менеджеров']],['База знаний',[...BASE_KB,...KB_PLUS]],['Бонусы',[...BON,...BON_PLUS,'Возможность приехать к нам в офис и посмотреть работу команды вживую']],['Супер бонус — онлайн-марафон',MARATHON],['Гарантия',['Цены, которые позволяют делать наценку от 3 500 ₽ на каждую единицу товара']]]}];
+document.getElementById('planList').innerHTML=PLANS.map((p,i)=>`<article class="plan reveal${p.hit?' hit':''}${i===1?' show':''}" data-p="${i}">
+  <span class="tag">${p.tag}</span><h3>${p.name}</h3><p class="d">${p.d}</p>
+  <div class="price"><div class="lbl">Цена на звонке</div><div class="v">${p.price} <small>₽</small></div><div class="old">основная — <s>${p.old} ₽</s></div></div>
+  <div class="bron"><b>Бронь 5 000 ₽</b> — возвратная, фиксирует самую низкую цену на 3 дня.</div>
+  <a class="btn" href="${PAY}" target="_blank" rel="noopener">Забронировать тариф «${p.name}»</a>
+  <details><summary>Что входит</summary><div class="inc">${p.inc.map(([h,l])=>`<h4>${h}</h4><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul>`).join('')}</div></details></article>`).join('');
+document.getElementById('tabs').onclick=e=>{const t=e.target.dataset.t;if(t==null)return;document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));document.querySelectorAll('.plan').forEach(p=>{p.classList.toggle('show',p.dataset.p===t);p.classList.add('in')})};
+
+/* появление блоков */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* история по прокрутке */
+const story=document.getElementById('story'),scene=document.getElementById('scene'),caps=[...document.querySelectorAll('.cap')],dots=[...document.querySelectorAll('#dots i')],mv=document.getElementById('mv');
+const clamp=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));const seg=(p,a,b)=>clamp((p-a)/(b-a));const ease=x=>1-Math.pow(1-x,3);
+const coinsEl=document.getElementById('coins');const COINS=[[8,58,-8],[84,52,10],[18,80,14],[76,78,-12],[36,88,6],[58,70,-6]];
+coinsEl.innerHTML=COINS.map(([x,y,r],i)=>`<div class="coin" data-i="${i}" style="left:${x}%;top:${y}%">₽</div>`).join('');
+const coins=[...coinsEl.children];
+let last=-1;
+function frame(){
+  const r=story.getBoundingClientRect(),total=story.offsetHeight-innerHeight;const p=clamp(-r.top/total);
+  if(Math.abs(p-last)<.0005){requestAnimationFrame(frame);return}last=p;
+  const S=scene.style;
+  const b=ease(seg(p,.0,.12)),o=ease(seg(p,.16,.3)),u=ease(seg(p,.28,.42)),sh=ease(seg(p,.46,.56)),a=ease(seg(p,.48,.58)),c=ease(seg(p,.6,.68)),s=ease(seg(p,.68,.74)),fly=ease(seg(p,.78,.86)),mo=ease(seg(p,.82,.92)),gone=ease(seg(p,.76,.84));
+  S.setProperty('--b',b);S.setProperty('--o',o);S.setProperty('--u',u);S.setProperty('--sh',sh);S.setProperty('--a',a*(1-gone));S.setProperty('--c',c*(1-gone));S.setProperty('--s',s*(1-gone));S.setProperty('--fly',fly);S.setProperty('--mo',mo);S.setProperty('--gone',gone);S.setProperty('--g',o);
+  mv.innerHTML=`+${Math.round(seg(p,.84,.97)*3500).toLocaleString('ru-RU')} <small>₽</small>`;
+  coins.forEach((el,i)=>{const k=ease(seg(p,.84+i*.015,.95+i*.01));el.style.transform=`translateY(${(1-k)*-160}px) rotate(${COINS[i][2]*k}deg) scale(${.6+.4*k})`;el.style.opacity=k*(mo)});
+  const step=p<.16?0:p<.44?1:p<.6?2:p<.78?3:4;
+  caps.forEach((c,i)=>c.classList.toggle('on',i===step));dots.forEach((d,i)=>d.classList.toggle('on',i<=step));
+  requestAnimationFrame(frame);
+}
+requestAnimationFrame(frame);
+
+/* шапка и плавающая кнопка */
+const topBar=document.getElementById('top'),fab=document.getElementById('fab'),plans=document.getElementById('plans');
+addEventListener('scroll',()=>{topBar.classList.toggle('solid',scrollY>40);const pr=plans.getBoundingClientRect();const sr=story.getBoundingClientRect();fab.classList.toggle('on',scrollY>innerHeight*.8&&(pr.top>innerHeight||pr.bottom<0)&&(sr.bottom<innerHeight*.5||sr.top>0))},{passive:true});
+</script>
+</body>
+</html>
